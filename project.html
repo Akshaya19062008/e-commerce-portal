@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Commerce Portal - Single HTML</title>
+  <style>
+    :root{--accent:#0ea5a4;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:#f3f4f6;color:#111}
+    header{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .nav .links button{margin-right:10px;background:none;border:0;padding:8px 10px;border-radius:6px;cursor:pointer}
+    .nav .links button:hover{background:#eef2f7}
+    .hero{padding:28px;background:linear-gradient(90deg,#ecfeff 0%, #f0fdfa 100%);border-bottom:1px solid #e6eef0}
+    .grid{display:grid;gap:14px}
+    .products{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+    .card{background:#fff;padding:14px;border-radius:10px;box-shadow:0 1px 3px rgba(2,6,23,.06)}
+    .btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+    .btn.secondary{background:#fff;color:var(--accent);border:1px solid #d1f5f4}
+    .small{font-size:13px;color:var(--muted)}
+    .form-field{display:flex;flex-direction:column;margin-bottom:10px}
+    input,textarea,select{padding:8px;border:1px solid #e6e9ee;border-radius:8px}
+    footer{padding:20px;text-align:center;color:var(--muted)}
+    .flex{display:flex;gap:10px;align-items:center}
+    .hidden{display:none}
+    .error{color:#b91c1c;font-size:13px}
+    .success{color:#065f46;font-size:13px}
+    .badge{background:#fde68a;padding:4px 8px;border-radius:999px;font-size:12px}
+    /* small responsive */
+    @media(max-width:640px){.container{padding:12px}.nav .links{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div style="display:flex;align-items:center;gap:14px">
+        <strong style="font-size:20px;">E-Shop (Single HTML)</strong>
+        <nav class="links">
+          <button data-route="home">Home</button>
+          <button data-route="products">Products</button>
+          <button data-route="contact">Contact Us</button>
+          <button data-route="about">About Us</button>
+        </nav>
+      </div>
+      <div class="flex">
+        <button id="ordersBtn" class="btn secondary">Orders</button>
+        <button id="wishlistBtn" class="btn secondary">Wishlist (<span id="wlCount">0</span>)</button>
+        <div id="authArea"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section id="home" class="hero">
+      <h1>Welcome to E-Shop (HTML demo)</h1>
+      <p class="small">A single-file demo with navigation, registration/login validation, product listing, orders, wishlist, reviews, customer care and reporting options. All data is stored locally (localStorage).</p>
+    </section>
+
+    <section id="products" class="grid products" style="padding:18px 0"></section>
+
+    <section id="product-detail" class="hidden" style="padding:18px 0"></section>
+
+    <section id="orders" class="hidden" style="padding:18px 0"></section>
+
+    <section id="wishlist" class="hidden" style="padding:18px 0"></section>
+
+    <section id="contact" class="hidden" style="padding:18px 0">
+      <div class="card" style="max-width:680px">
+        <h3>Contact / Customer Care</h3>
+        <div class="form-field">
+          <label>Subject</label>
+          <input id="cc-subject" />
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea id="cc-message" rows="5"></textarea>
+        </div>
+        <div class="flex"><button id="cc-send" class="btn">Send</button><span class="small">(Login required)</span></div>
+        <div id="cc-status" class="small" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <section id="about" class="hidden" style="padding:18px 0">
+      <div class="card">
+        <h3>About Us</h3>
+        <p class="small">This is an HTML-only demo. Use Register to create an account and Login to access Orders, Wishlist, Reviews, and Customer Care.</p>
+      </div>
+    </section>
+
+    <!
